@@ -1,0 +1,31 @@
+﻿<section class="page">
+  <header class="bank-header">
+    <span class="bank-icon" aria-hidden="true"></span>
+    <strong>BANCO</strong>
+  </header>
+
+  <main class="page__content">
+    <section class="loading-card" *ngIf="state.loading">
+      <div class="skeleton skeleton--title"></div>
+      <div class="skeleton-grid">
+        <div class="skeleton" *ngFor="let item of [1, 2, 3, 4, 5, 6]"></div>
+      </div>
+    </section>
+
+    <section class="error-card" *ngIf="!state.loading && state.loadError">
+      <strong>{{ state.loadError }}</strong>
+      <button type="button" (click)="retryLoad()">Reintentar</button>
+      <a routerLink="/products">Volver al listado</a>
+    </section>
+
+    <app-product-form
+      *ngIf="!state.loading && !state.loadError"
+      [form]="form"
+      [mode]="state.mode"
+      [isSubmitting]="state.submitting"
+      [submitError]="state.submitError"
+      (submitted)="submitForm()"
+      (resetForm)="resetForm()"
+    ></app-product-form>
+  </main>
+</section>

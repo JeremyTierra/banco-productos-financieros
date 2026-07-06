@@ -1,0 +1,84 @@
+﻿<section class="page">
+  <header class="bank-header">
+    <span class="bank-icon" aria-hidden="true"></span>
+    <strong>BANCO</strong>
+  </header>
+
+  <main class="page__content">
+    <div class="toolbar">
+      <label class="search-field">
+        <span class="sr-only">Buscar productos financieros</span>
+        <input
+          type="text"
+          placeholder="Search..."
+          [formControl]="searchControl"
+          aria-label="Buscar productos financieros"
+        />
+      </label>
+
+      <a class="add-button" routerLink="/products/new">Agregar</a>
+    </div>
+
+    <section class="card" *ngIf="vm$ | async as vm">
+      <div class="feedback feedback--success" *ngIf="successMessage">
+        <span>{{ successMessage }}</span>
+        <button type="button" (click)="dismissSuccessMessage()">Cerrar</button>
+      </div>
+
+      <div class="feedback feedback--error" *ngIf="vm.error && !vm.loading">
+        <span>{{ vm.error }}</span>
+        <button type="button" (click)="reloadProducts()">Reintentar</button>
+      </div>
+
+      <app-product-table
+        *ngIf="!vm.error"
+        [products]="vm.products"
+        [isLoading]="vm.loading"
+        [skeletonRows]="vm.pageSize"
+        (editProduct)="goToEditProduct($event)"
+        (deleteProduct)="openDeleteModal($event)"
+      ></app-product-table>
+
+      <div
+        class="empty-state"
+        *ngIf="!vm.loading && !vm.error && vm.totalResults === 0"
+      >
+        <strong>
+          {{
+            vm.hasProductsLoaded
+              ? 'No se encontraron productos.'
+              : 'No hay productos financieros disponibles.'
+          }}
+        </strong>
+        <p *ngIf="vm.searchTerm">
+          Intenta con otro criterio de busqueda.
+        </p>
+      </div>
+
+      <footer
+        class="list-footer"
+        *ngIf="!vm.loading && !vm.error && vm.totalResults > 0"
+      >
+        <span>{{ vm.totalResults }} Resultados</span>
+
+        <label>
+          <span class="sr-only">Cantidad de registros a mostrar</span>
+          <select [formControl]="pageSizeControl" aria-label="Cantidad de registros">
+            <option *ngFor="let option of pageSizeOptions" [ngValue]="option">
+              {{ option }}
+            </option>
+          </select>
+        </label>
+      </footer>
+    </section>
+  </main>
+</section>
+
+<app-delete-product-modal
+  [product]="productToDelete"
+  [isDeleting]="isDeletingProduct"
+  [error]="deleteProductError"
+  (cancelled)="closeDeleteModal()"
+  (confirmed)="confirmDeleteProduct($event)"
+></app-delete-product-modal>
+

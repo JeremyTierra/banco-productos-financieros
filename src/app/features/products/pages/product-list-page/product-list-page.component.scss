@@ -1,0 +1,237 @@
+﻿.page {
+  min-height: 100vh;
+  padding: 28px 24px;
+  background: var(--color-background);
+}
+
+.bank-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  color: #1f315c;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.bank-icon {
+  width: 18px;
+  height: 14px;
+  border: 2px solid #1f315c;
+  border-radius: 3px;
+  position: relative;
+}
+
+.bank-icon::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  top: 3px;
+  width: 5px;
+  height: 5px;
+  border: 2px solid #1f315c;
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+}
+
+.page__content {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.search-field input {
+  width: 220px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  outline: none;
+}
+
+.search-field input:focus {
+  border-color: #1f315c;
+  box-shadow: 0 0 0 3px rgba(31, 49, 92, 0.12);
+}
+
+.add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.add-button:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+
+.card {
+  padding: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.list-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 18px;
+  color: #2f3748;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.list-footer select {
+  min-width: 70px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.feedback {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.feedback--error {
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--color-error);
+}
+
+.feedback--success {
+  border: 1px solid rgba(21, 128, 61, 0.25);
+  background: rgba(21, 128, 61, 0.08);
+  color: var(--color-success);
+}
+
+.feedback button {
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: white;
+  font-weight: 700;
+}
+
+.feedback--error button {
+  background: var(--color-error);
+}
+
+.feedback--success button {
+  background: var(--color-success);
+}
+
+.empty-state {
+  padding: 36px 16px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.empty-state strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 20px 16px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .search-field input,
+  .add-button {
+    width: 100%;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .list-footer,
+  .feedback {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .list-footer select {
+    width: 100%;
+  }
+}
+
+/* Visual fix: bank logo closer to reference design */
+.bank-header .bank-icon {
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+  border: 2px solid #1f315c;
+  border-radius: 3px;
+  position: relative;
+  background: transparent;
+}
+
+.bank-header .bank-icon::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 5px;
+  width: 12px;
+  height: 8px;
+  border: 2px solid #1f315c;
+  border-radius: 2px;
+  background: var(--color-background);
+}
+
+.bank-header .bank-icon::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 4px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #1f315c;
+}

@@ -1,0 +1,28 @@
+﻿<div class="actions-menu" [class.is-open]="isOpen">
+  <button
+    class="actions-menu__trigger"
+    type="button"
+    aria-label="Abrir menu de acciones"
+    [attr.aria-expanded]="isOpen"
+    (click)="toggleMenu($event)"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="actions-menu__dropdown" *ngIf="isOpen" role="menu">
+    <button type="button" role="menuitem" (click)="editProduct($event)">
+      Editar
+    </button>
+
+    <button
+      type="button"
+      role="menuitem"
+      class="danger"
+      (click)="deleteProduct($event)"
+    >
+      Eliminar
+    </button>
+  </div>
+</div>

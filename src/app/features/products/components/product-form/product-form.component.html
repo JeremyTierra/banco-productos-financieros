@@ -1,0 +1,115 @@
+﻿<form class="form-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h1>{{ title }}</h1>
+
+  <div class="divider"></div>
+
+  <div class="api-error" *ngIf="submitError">
+    {{ submitError }}
+  </div>
+
+  <div class="form-grid">
+    <label class="field">
+      <span>ID</span>
+      <input
+        type="text"
+        formControlName="id"
+        [class.is-invalid]="isInvalid('id')"
+        [attr.aria-invalid]="isInvalid('id')"
+      />
+      <small class="field-hint" *ngIf="getControl('id')?.pending">
+        Validando ID...
+      </small>
+      <small class="field-error" *ngIf="isInvalid('id')">
+        {{ getErrorMessage('id') }}
+      </small>
+    </label>
+
+    <label class="field">
+      <span>Nombre</span>
+      <input
+        type="text"
+        formControlName="name"
+        [class.is-invalid]="isInvalid('name')"
+        [attr.aria-invalid]="isInvalid('name')"
+      />
+      <small class="field-error" *ngIf="isInvalid('name')">
+        {{ getErrorMessage('name') }}
+      </small>
+    </label>
+
+    <label class="field">
+      <span>Descripci&oacute;n</span>
+      <input
+        type="text"
+        formControlName="description"
+        [class.is-invalid]="isInvalid('description')"
+        [attr.aria-invalid]="isInvalid('description')"
+      />
+      <small class="field-error" *ngIf="isInvalid('description')">
+        {{ getErrorMessage('description') }}
+      </small>
+    </label>
+
+    <label class="field">
+      <span>Logo</span>
+      <input
+        type="text"
+        formControlName="logo"
+        [class.is-invalid]="isInvalid('logo')"
+        [attr.aria-invalid]="isInvalid('logo')"
+      />
+      <small class="field-error" *ngIf="isInvalid('logo')">
+        {{ getErrorMessage('logo') }}
+      </small>
+    </label>
+
+    <label class="field">
+      <span>Fecha Liberaci&oacute;n</span>
+      <input
+        type="date"
+        formControlName="date_release"
+        [class.is-invalid]="isInvalid('date_release')"
+        [attr.aria-invalid]="isInvalid('date_release')"
+      />
+      <small class="field-error" *ngIf="isInvalid('date_release')">
+        {{ getErrorMessage('date_release') }}
+      </small>
+    </label>
+
+    <label class="field">
+      <span>Fecha Revisi&oacute;n</span>
+      <input
+        type="date"
+        formControlName="date_revision"
+        readonly
+        [class.is-readonly]="true"
+        [class.is-invalid]="isInvalid('date_revision')"
+        [attr.aria-invalid]="isInvalid('date_revision')"
+      />
+      <small class="field-error" *ngIf="isInvalid('date_revision')">
+        {{ getErrorMessage('date_revision') }}
+      </small>
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <button
+      class="button button--secondary"
+      type="button"
+      (click)="reset()"
+      [disabled]="isSubmitting"
+    >
+      Reiniciar
+    </button>
+
+    <button
+      class="button button--primary"
+      type="submit"
+      [disabled]="isSubmitting || form.pending"
+    >
+      {{ isSubmitting ? 'Guardando...' : submitLabel }}
+    </button>
+  </div>
+
+  <a class="back-link" routerLink="/products">Volver al listado</a>
+</form>

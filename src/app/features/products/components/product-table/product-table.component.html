@@ -1,0 +1,70 @@
+﻿<div class="table-wrapper">
+  <table class="products-table" aria-label="Listado de productos financieros">
+    <thead>
+      <tr>
+        <th>Logo</th>
+        <th>Nombre del producto</th>
+        <th>
+          Descripci&oacute;n
+          <span class="info-icon" aria-label="Informacion sobre descripcion">i</span>
+        </th>
+        <th>
+          Fecha de liberaci&oacute;n
+          <span class="info-icon" aria-label="Informacion sobre fecha de liberacion">i</span>
+        </th>
+        <th>
+          Fecha de revisi&oacute;n
+          <span class="info-icon" aria-label="Informacion sobre fecha de revision">i</span>
+        </th>
+        <th class="actions-column">
+          <span class="sr-only">Acciones</span>
+        </th>
+      </tr>
+    </thead>
+
+    <tbody *ngIf="!isLoading; else loadingRows">
+      <tr *ngFor="let product of products; trackBy: trackByProductId">
+        <td>
+          <div class="product-logo" [attr.aria-label]="'Logo de ' + product.name">
+            <img
+              *ngIf="product.logo; else initialsLogo"
+              [src]="product.logo"
+              [alt]="'Logo de ' + product.name"
+              loading="lazy"
+            />
+
+            <ng-template #initialsLogo>
+              <span>{{ getProductInitials(product) }}</span>
+            </ng-template>
+          </div>
+        </td>
+
+        <td class="text-strong">{{ product.name }}</td>
+        <td>{{ product.description }}</td>
+        <td>{{ formatDate(product.date_release) }}</td>
+        <td>{{ formatDate(product.date_revision) }}</td>
+
+        <td class="actions-column">
+          <app-product-actions-menu
+            [product]="product"
+            (edit)="onEditProduct($event)"
+            (delete)="onDeleteProduct($event)"
+          ></app-product-actions-menu>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #loadingRows>
+  <tbody>
+    <tr *ngFor="let item of skeletonItems">
+      <td><div class="skeleton skeleton--circle"></div></td>
+      <td><div class="skeleton"></div></td>
+      <td><div class="skeleton"></div></td>
+      <td><div class="skeleton"></div></td>
+      <td><div class="skeleton"></div></td>
+      <td><div class="skeleton skeleton--small"></div></td>
+    </tr>
+  </tbody>
+</ng-template>

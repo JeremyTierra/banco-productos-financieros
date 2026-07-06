@@ -1,0 +1,148 @@
+﻿.page {
+  min-height: 100vh;
+  padding: 28px 24px;
+  background: var(--color-background);
+}
+
+.bank-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  color: #1f315c;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.bank-icon {
+  width: 18px;
+  height: 14px;
+  border: 2px solid #1f315c;
+  border-radius: 3px;
+  position: relative;
+}
+
+.bank-icon::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  top: 3px;
+  width: 5px;
+  height: 5px;
+  border: 2px solid #1f315c;
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+}
+
+.page__content {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.loading-card,
+.error-card {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.error-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  color: var(--color-error);
+  text-align: center;
+}
+
+.error-card button,
+.error-card a {
+  min-width: 130px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.skeleton {
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, #edf0f5 25%, #f7f8fb 50%, #edf0f5 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.2s infinite linear;
+}
+
+.skeleton--title {
+  width: 50%;
+  height: 28px;
+  margin: 0 auto 32px;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+}
+
+@keyframes skeleton-loading {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 20px 16px;
+  }
+
+  .skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Visual fix: bank logo closer to reference design */
+.bank-header .bank-icon {
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+  border: 2px solid #1f315c;
+  border-radius: 3px;
+  position: relative;
+  background: transparent;
+}
+
+.bank-header .bank-icon::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 5px;
+  width: 12px;
+  height: 8px;
+  border: 2px solid #1f315c;
+  border-radius: 2px;
+  background: var(--color-background);
+}
+
+.bank-header .bank-icon::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 4px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #1f315c;
+}
